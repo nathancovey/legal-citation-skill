@@ -1,6 +1,8 @@
 # Legal Citation Skill
 
-A skill for AI agents that writes, checks, and corrects U.S. legal citations: full and short case citations, *Id.*, signals, explanatory parentheticals, quotations, pincites, and italics, for memos, briefs, and law review footnotes.
+An AI agent skill for drafting, checking, and correcting U.S. legal citations in briefs, memos, and law review articles.
+
+It uses **practitioner style** for briefs and memos and **academic style** for law review footnotes. If the document doesn't make the choice clear, the agent asks before editing. The [coverage guide](docs/citation-coverage.md) lists the rules by topic and shows where to find examples.
 
 Its first principle: **an agent must never invent a number.** Every volume, page, pincite, and year is traced to a source the agent can see, or left as `___` and flagged.
 
@@ -95,13 +97,15 @@ plugins/legal-citation/skills/legal-citation/
 ├── SKILL.md                         workflow, the five rules, reporting format
 ├── VERSION
 ├── references/
-│   ├── case-citations.md            full citations, case names, courts, reporters, pincites
-│   ├── short-forms.md               short citations and Id.
+│   ├── case-citations.md            full citations, case names, courts, reporters, pincites, history
+│   ├── short-forms.md               short citations, Id., the five-footnote rule
+│   ├── court-documents.md           the record and court documents (B17, BT1)
+│   ├── statutes-and-other-sources.md  constitutions, statutes, rules, regulations, books, articles, websites
 │   ├── signals-and-parentheticals.md
-│   ├── quotations.md                block quotes, ellipses, brackets, candor
-│   ├── typeface-and-placement.md    italics; citation sentences vs. clauses
+│   ├── quotations.md                block quotes, ellipses, brackets, (citation modified), candor
+│   ├── typeface-and-placement.md    typeface and placement in both styles
 │   ├── verification.md              sourcing numbers, star pagination, looking cases up online
-│   ├── abbreviations.md             case-name words, states, reporters, courts
+│   ├── abbreviations.md             case-name words, places, reporters, courts, months, numerals
 │   ├── word-documents.md            fixing a Word file safely, as tracked changes
 │   └── LICENSE-reporters-db.txt
 └── scripts/
@@ -136,7 +140,7 @@ python3 scripts/docx_edit.py memo.docx edits.json -o "memo (edited).docx"
 
 ## Scope
 
-Case citations are covered in depth. For statutes, regulations, books, articles, and websites, the skill applies the same verification discipline and defers to the user's style guide for form. Court rules, instructors, and firm style guides always override it.
+Both styles cover case citations, short forms, signals, parentheticals, quotations, and typeface. For briefs and memos, the skill also covers the record, court filings, constitutions, statutes, rules, regulations, legislative materials, books, articles, and websites. It gives only an overview of foreign, international, tribal, and archival sources. Court rules, instructors, and firm style guides take precedence.
 
 This is a writing aid, not legal advice. Check citations against the rules your court or institution requires.
 
