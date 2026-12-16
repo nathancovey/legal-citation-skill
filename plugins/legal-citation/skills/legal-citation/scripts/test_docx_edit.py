@@ -121,15 +121,15 @@ def main():
 
         mixed, undone = os.path.join(tmp, "mixed.docx"), os.path.join(tmp, "undone.docx")
         r = run(tmp, src, [
-            {"find": "two shifts", "insert_after": " (‹Id.› at 4)."},
+            {"find": "two shifts", "insert_after": ". (‹Id.› at 4.)"},
             {"find": "Smith held", "target": "Smith", "replace": "‹Smith›, 9 A.3d at 4,"},
         ], "-o", mixed)
         check("partly italic insertions apply", r.returncode == 0, r.stderr)
         text = read(mixed)
-        check("only the part marked ‹…› is italic", "She missed two shifts (‹Id.› at 4).\n" in text, text)
+        check("only the part marked ‹…› is italic", "She missed two shifts. (‹Id.› at 4.)\n" in text, text)
         check("unmarked inserted text is roman even beside italics", "‹Smith›, 9 A.3d at 4, held otherwise." in text, text)
         check("a partly italic insertion is one tracked change",
-              text.count("[ (Id. at 4).]") == 1 and "[Id.]" not in text, text)
+              text.count("[. (Id. at 4.)]") == 1 and "[Id.]" not in text, text)
         ins = re.search(r"two shifts</w:t></w:r><w:ins [^>]*>(.*?)</w:ins>", part(mixed), re.S)
         runs = re.findall(r"<w:rPr>(.*?)</w:rPr>", ins.group(1)) if ins else []
         check("italics placed in schema order, the rest of the formatting kept, no rPrChange",
@@ -141,14 +141,14 @@ def main():
         r = run(tmp, src, [
             {"find": "missed two", "target": "missed", "insert_after": " all"},
             {"find": "missed two", "target": " two", "insert_before": " of"},
-            {"find": "two shifts", "insert_after": " (‹Id.›"},
-            {"find": "two shifts", "insert_after": " at 4)."},
+            {"find": "two shifts", "insert_after": ". (‹Id.›"},
+            {"find": "two shifts", "insert_after": " at 4.)"},
             {"find": "Smith held", "target": " held", "insert_before": ","},
             {"find": "Smith held", "target": " held", "insert_before": " 9 A.3d at 4,"},
         ], "-o", mixed)
         text = read(mixed)
         check("insertions at the same spot appear in the order listed",
-              r.returncode == 0 and "She missed all of two shifts (‹Id.› at 4).\n" in text
+              r.returncode == 0 and "She missed all of two shifts. (‹Id.› at 4.)\n" in text
               and "‹Smith›, 9 A.3d at 4, held otherwise." in text, r.stderr or text)
 
         def refused(name, edits, *extra, expect="Nothing written"):
@@ -173,11 +173,11 @@ def main():
                 expect="must be true or false")
         refused("refuses delete: false", [{"find": "Commented", "delete": False}], expect="'delete' must be true")
         refused("refuses an empty replacement", [{"find": "Commented", "replace": ""}], expect="is empty")
-        for bad in (" (‹Id. at 4).", " (Id.› at 4).", " (‹‹Id.›› at 4).", " (‹›Id. at 4)."):
+        for bad in (". (‹Id. at 4.)", ". (Id.› at 4.)", ". (‹‹Id.›› at 4.)", ". (‹›Id. at 4.)"):
             refused(f"refuses unmatched, nested, or empty italic markers: {bad!r}",
                     [{"find": "two shifts", "insert_after": bad}], expect="unmatched or empty italic marker")
         refused("points to ‹…› when an insertion is combined with italic",
-                [{"find": "two shifts", "insert_after": " (Id. at 4).", "italic": True}], expect="wrap that part in ‹…›")
+                [{"find": "two shifts", "insert_after": ". (Id. at 4.)", "italic": True}], expect="wrap that part in ‹…›")
         refused("points out a non-breaking space the edit missed",
                 [{"find": "U.S.C. \u00a7 2612", "delete": True}], expect="differs in spaces, quotes, or dashes")
 

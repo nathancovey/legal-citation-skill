@@ -25,7 +25,7 @@ edits.json is a list. Each edit finds text inside one paragraph and does one thi
 
 Inserted text (replace, insert_before, insert_after) takes the formatting of the
 text next to it. To make part of it italic, wrap that part in ‹…›, the markers
-docx_read.py shows: {"find": "two shifts", "insert_after": " (‹Id.› at 4)."}
+docx_read.py shows: {"find": "two shifts", "insert_after": ". (‹Id.› at 4.)"}
 inserts "Id." in italics and the rest in roman.
 
 Safety, by design:
